@@ -78,7 +78,7 @@ export default function Sidebar() {
       }}
     >
       {/* Logo */}
-      <div
+      {/* <div
         style={{
           padding: "1.5rem 1.25rem 1rem",
           borderBottom: "1px solid rgba(201, 168, 76, 0.1)",
@@ -138,12 +138,12 @@ export default function Sidebar() {
             </div>
           </div>
         </Link>
-      </div>
+      </div> */}
 
       {/* Nav Label */}
       <div
         style={{
-          padding: "1.25rem 1.25rem 0.5rem",
+          padding: "5.25rem 1.25rem 0.5rem",
         }}
       >
         <span
@@ -240,7 +240,7 @@ export default function Sidebar() {
             color: "rgba(148, 163, 184, 0.5)",
           }}
         >
-          Powered by Groq AI
+          Powered by AI
         </span>
       </div>
     </aside>

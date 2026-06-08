@@ -67,6 +67,7 @@ export default function LegalDraftPage() {
           alignItems: "center",
           gap: "0.375rem",
           marginBottom: "1.5rem",
+          marginTop: "3.5rem",
           fontSize: "0.8125rem",
           color: "rgba(148, 163, 184, 0.6)",
         }}
