@@ -6,10 +6,13 @@ import { Scale, ChevronRight, Home } from "lucide-react";
 import Link from "next/link";
 import DraftForm, { LegalDraftFormData } from "@/components/legal-draft/DraftForm";
 import DraftOutput from "@/components/legal-draft/DraftOutput";
+import AnalyticsConsent from "@/components/legal-draft/AnalyticsConsent";
+import type { LegalNotice } from "@/lib/legal-notice";
+import { trackAnonymousEvent } from "@/lib/analytics-client";
 
 export default function LegalDraftPage() {
   const [isLoading, setIsLoading] = useState(false);
-  const [generatedNotice, setGeneratedNotice] = useState<string | null>(null);
+  const [generatedNotice, setGeneratedNotice] = useState<LegalNotice | null>(null);
 
   const handleGenerate = async (formData: LegalDraftFormData) => {
     setIsLoading(true);
@@ -29,6 +32,10 @@ export default function LegalDraftPage() {
       }
 
       setGeneratedNotice(data.notice);
+      void trackAnonymousEvent("notice_generated", {
+        draftId: data.notice.id,
+        caseType: formData.caseType,
+      });
       toast.success("Legal notice generated successfully!", {
         description: "Review the notice and download or copy as needed.",
       });
@@ -220,9 +227,10 @@ export default function LegalDraftPage() {
       {/* Output */}
       {generatedNotice && !isLoading && (
         <div id="draft-output">
-          <DraftOutput content={generatedNotice} />
+          <DraftOutput notice={generatedNotice} />
         </div>
       )}
+      <AnalyticsConsent />
     </div>
   );
 }

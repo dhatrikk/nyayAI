@@ -9,6 +9,10 @@ export interface LegalDraftFormData {
   senderAddress: string;
   receiverName: string;
   receiverAddress: string;
+  advocateName: string;
+  advocateAddress: string;
+  advocateContact: string;
+  enrollmentNumber: string;
   caseType: string;
   factsOfCase: string;
   reliefSought: string;
@@ -30,12 +34,31 @@ const caseTypes = [
   { value: "cyber_fraud", label: "Cyber Fraud / Online Fraud" },
 ];
 
+const EXAMPLE_DATA: LegalDraftFormData = {
+  senderName: "Ramesh Kumar Sharma",
+  senderAddress: "42, MG Road, Bengaluru - 560001, Karnataka",
+  receiverName: "Priya Anand",
+  receiverAddress: "15, Koramangala 4th Block, Bengaluru - 560034, Karnataka",
+  advocateName: "Adv. Suresh Nair",
+  advocateAddress: "Chamber No. 12, City Civil Court Complex, Bengaluru - 560002",
+  advocateContact: "Phone: +91-98450-12345\nEmail: suresh.nair@legalmail.in",
+  enrollmentNumber: "KAR/2018/12345",
+  caseType: "cheque_bounce",
+  factsOfCase: "On 15th March 2025, the Receiver issued a cheque bearing No. 004521 drawn on HDFC Bank, Koramangala Branch, Bengaluru, for an amount of ₹2,50,000 (Rupees Two Lakh Fifty Thousand Only) in favour of the Sender towards repayment of a personal loan advanced by the Sender on 10th January 2025. The said cheque was presented for encashment on 20th March 2025 and was dishonoured by the bank on 21st March 2025 with the remark 'Insufficient Funds'. The Sender thereafter sent a legal demand notice via speed post on 1st April 2025, calling upon the Receiver to make good the payment within 15 days, which the Receiver failed to comply with.",
+  reliefSought: "Pay the cheque amount of ₹2,50,000 along with interest at 18% per annum from the date of dishonour, and compensate for legal costs incurred. Failing which, the Sender reserves the right to initiate criminal proceedings under Section 138 of the Negotiable Instruments Act, 1881.",
+  responseDeadline: "15",
+};
+
 export default function DraftForm({ onGenerate, isLoading }: DraftFormProps) {
   const [formData, setFormData] = useState<LegalDraftFormData>({
     senderName: "",
     senderAddress: "",
     receiverName: "",
     receiverAddress: "",
+    advocateName: "",
+    advocateAddress: "",
+    advocateContact: "",
+    enrollmentNumber: "",
     caseType: "",
     factsOfCase: "",
     reliefSought: "",
@@ -91,6 +114,11 @@ export default function DraftForm({ onGenerate, isLoading }: DraftFormProps) {
     }
   };
 
+  const handleLoadExample = () => {
+    setFormData(EXAMPLE_DATA);
+    setErrors({});
+  };
+
   return (
     <form onSubmit={handleSubmit} noValidate>
       <div
@@ -108,23 +136,50 @@ export default function DraftForm({ onGenerate, isLoading }: DraftFormProps) {
             marginBottom: "1.75rem",
             paddingBottom: "1.25rem",
             borderBottom: "1px solid rgba(201, 168, 76, 0.1)",
+            display: "flex",
+            alignItems: "flex-start",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: "0.75rem",
           }}
         >
-          <h2
+          <div>
+            <h2
+              style={{
+                fontFamily: "var(--font-playfair)",
+                fontSize: "1.25rem",
+                fontWeight: 700,
+                color: "#f1f5f9",
+                marginBottom: "0.375rem",
+              }}
+            >
+              Notice Details
+            </h2>
+            <p style={{ fontSize: "0.875rem", color: "rgba(148, 163, 184, 0.7)" }}>
+              Fill in the details below to generate a professionally formatted
+              Indian legal notice.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="load-example-btn"
+            onClick={handleLoadExample}
+            disabled={isLoading}
             style={{
-              fontFamily: "var(--font-playfair)",
-              fontSize: "1.25rem",
-              fontWeight: 700,
-              color: "#f1f5f9",
-              marginBottom: "0.375rem",
+              background: "rgba(201, 168, 76, 0.08)",
+              border: "1px solid rgba(201, 168, 76, 0.2)",
+              borderRadius: "8px",
+              padding: "0.375rem 0.875rem",
+              fontSize: "0.8125rem",
+              color: "#c9a84c",
+              cursor: isLoading ? "not-allowed" : "pointer",
+              opacity: isLoading ? 0.5 : 1,
+              fontFamily: "var(--font-inter)",
+              transition: "all 0.2s",
             }}
           >
-            Notice Details
-          </h2>
-          <p style={{ fontSize: "0.875rem", color: "rgba(148, 163, 184, 0.7)" }}>
-            Fill in the details below to generate a professionally formatted
-            Indian legal notice.
-          </p>
+            Load Example
+          </button>
         </div>
 
         {/* Sender & Receiver — 2 col grid */}
@@ -268,6 +323,43 @@ export default function DraftForm({ onGenerate, isLoading }: DraftFormProps) {
                 {errors.receiverAddress}
               </p>
             )}
+          </div>
+        </div>
+
+        <div
+          style={{
+            border: "1px solid rgba(201, 168, 76, 0.12)",
+            borderRadius: "12px",
+            padding: "1.25rem",
+            marginBottom: "1.25rem",
+            background: "rgba(201, 168, 76, 0.025)",
+          }}
+        >
+          <div style={{ marginBottom: "1rem" }}>
+            <h3 style={{ color: "#e2e8f0", fontSize: "0.95rem", fontWeight: 700 }}>
+              Advocate letterhead details (recommended)
+            </h3>
+            <p style={{ color: "rgba(148, 163, 184, 0.65)", fontSize: "0.75rem", marginTop: "0.25rem" }}>
+              These details are inserted by the document compiler, not written by AI. You can also leave them blank and complete them in Word.
+            </p>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: "1rem" }}>
+            <div>
+              <label htmlFor="advocateName" className="label-gold">Advocate name</label>
+              <input id="advocateName" name="advocateName" className="input-dark" placeholder="Adv. Full Name" value={formData.advocateName} onChange={handleChange} disabled={isLoading} />
+            </div>
+            <div>
+              <label htmlFor="enrollmentNumber" className="label-gold">Enrollment number</label>
+              <input id="enrollmentNumber" name="enrollmentNumber" className="input-dark" placeholder="State Bar Council enrollment no." value={formData.enrollmentNumber} onChange={handleChange} disabled={isLoading} />
+            </div>
+            <div>
+              <label htmlFor="advocateAddress" className="label-gold">Chamber address</label>
+              <textarea id="advocateAddress" name="advocateAddress" className="textarea-dark" rows={3} placeholder="Office / chamber address" value={formData.advocateAddress} onChange={handleChange} disabled={isLoading} style={{ minHeight: "80px" }} />
+            </div>
+            <div>
+              <label htmlFor="advocateContact" className="label-gold">Contact details</label>
+              <textarea id="advocateContact" name="advocateContact" className="textarea-dark" rows={3} placeholder="Phone and professional email" value={formData.advocateContact} onChange={handleChange} disabled={isLoading} style={{ minHeight: "80px" }} />
+            </div>
           </div>
         </div>
 

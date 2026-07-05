@@ -1,36 +1,124 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NyayAI — AI-Powered Indian Legal Assistant
+
+NyayAI helps citizens understand legal documents and helps lawyers draft legal notices faster. Professional legal assistance powered by AI — available to everyone.
+
+---
+
+## Features
+
+### ✅ Legal Draft Assistant
+Generate professionally formatted Indian legal notices — from cheque bounce to property disputes — in seconds with AI-powered drafting.
+- Structured A4 paper preview with advocate letterhead
+- Advocate details (name, enrollment number, chamber address, contact)
+- Download as **PDF** or editable **Word (.docx)**
+- Copy to clipboard or Print
+
+### ✅ Document Summary
+Paste any Indian legal document and get an instant plain-language breakdown.
+- Key parties involved
+- Important dates
+- Main obligations
+- Potential risks
+- Relevant Indian Acts & Sections
+
+### 🔜 Coming Soon
+- Legal Q&A
+- Case Research
+
+---
+
+## Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **Language**: TypeScript
+- **AI**: Groq API
+- **Styling**: Custom CSS (dark gold theme)
+- **Fonts**: Inter + Playfair Display (Google Fonts)
+- **Export**: jsPDF (PDF), docx (Word)
+- **Notifications**: Sonner
+
+---
 
 ## Getting Started
 
-First, run the development server:
-
+### 1. Install dependencies
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Set up environment variables
+Create a `.env.local` file in the root:
+```env
+GROQ_API_KEY=your_groq_api_key_here
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+# Optional — for analytics & feedback persistence
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Optional — for admin CSV export
+ADMIN_EXPORT_TOKEN=your_long_random_secret
+```
 
-## Learn More
+Get your Groq API key at [console.groq.com](https://console.groq.com/)
 
-To learn more about Next.js, take a look at the following resources:
+### 3. Run the development server
+```bash
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+app/
+├── page.tsx                  # Home page
+├── layout.tsx                # Root layout
+├── globals.css               # Global styles
+├── legal-draft/
+│   └── page.tsx              # Legal Draft Assistant page
+├── document-summary/
+│   └── page.tsx              # Document Summary page
+└── api/
+    ├── legal-draft/
+    │   ├── route.ts          # Legal notice generation API
+    │   └── word/route.ts     # Word document export API
+    ├── document-summary/
+    │   └── route.ts          # Document analysis API
+    ├── feedback/
+    │   └── route.ts          # User feedback API
+    ├── analytics/
+    │   └── route.ts          # Anonymous analytics API
+    └── admin/export/
+        └── route.ts          # Admin CSV export API
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+components/
+├── layout/
+│   ├── AppLayout.tsx         # Main layout wrapper
+│   ├── Sidebar.tsx           # Navigation sidebar
+│   └── Footer.tsx            # Footer
+├── legal-draft/
+│   ├── DraftForm.tsx         # Notice input form
+│   ├── DraftOutput.tsx       # A4 notice preview + export
+│   ├── FeedbackCard.tsx      # Post-generation feedback
+│   └── AnalyticsConsent.tsx  # Analytics opt-in banner
+└── document-summary/
+    ├── DocumentInput.tsx     # Document paste form
+    ├── SummaryCards.tsx      # Analysis results cards
+    └── types.ts              # TypeScript types
+
+lib/
+├── grok.ts                   # Groq API client
+├── legal-notice.ts           # LegalNotice types & helpers
+├── docx.ts                   # Word document generator
+├── analytics-client.ts       # Client-side analytics
+└── pilot-store.ts            # Data persistence (Supabase / CSV)
+```
+
+---
+
+## Disclaimer
+
+AI-generated content. Always verify legal citations and documents with a qualified lawyer before use. NyayAI is not a law firm.

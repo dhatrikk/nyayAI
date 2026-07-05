@@ -28,6 +28,7 @@ export async function callGroq(
   options?: {
     temperature?: number;
     max_tokens?: number;
+    json?: boolean;
   }
 ): Promise<string> {
   const apiKey = process.env.GROQ_API_KEY;
@@ -51,6 +52,7 @@ export async function callGroq(
         messages,
         temperature: options?.temperature ?? 0.7,
         max_tokens: options?.max_tokens ?? 4096,
+        ...(options?.json ? { response_format: { type: "json_object" } } : {}),
       }),
     }
   );

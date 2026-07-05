@@ -35,7 +35,7 @@ const navItems: NavItem[] = [
     label: "Document Summary",
     href: "/document-summary",
     icon: BookOpen,
-    enabled: false,
+    enabled: true,
   },
   {
     label: "Legal Q&A",

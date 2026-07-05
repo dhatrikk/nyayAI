@@ -26,11 +26,11 @@ const features = [
     icon: BookOpen,
     title: "Document Summary",
     description:
-      "Upload complex legal documents, contracts, and agreements and get plain-language summaries that anyone can understand.",
+      "Paste any legal document or contract and get a plain-language breakdown — parties, obligations, risks, red flags, missing clauses, and relevant Indian laws.",
     href: "/document-summary",
-    enabled: false,
-    badge: "Coming Soon",
-    color: "#94a3b8",
+    enabled: true,
+    badge: null,
+    color: "#c9a84c",
   },
   {
     icon: MessageSquare,
@@ -197,7 +197,7 @@ export default function HomePage() {
             <ArrowRight size={16} />
           </Link>
           <Link
-            href="/legal-draft"
+            href="/document-summary"
             id="cta-document-summary"
             className="btn-outline-gold"
             style={{ fontSize: "1rem", padding: "0.75rem 1.75rem" }}
