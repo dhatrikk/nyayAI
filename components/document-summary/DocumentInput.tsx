@@ -63,14 +63,64 @@ export default function DocumentInput({ onAnalyze, isLoading }: DocumentInputPro
     setCharCount(trimmed.length);
   };
 
+  /** Extract plain text from a .docx or .doc file using fflate (pure-JS ZIP) + DOMParser */
+  const extractWordText = async (file: File): Promise<string> => {
+    const { unzipSync } = await import("fflate");
+    const arrayBuffer = await file.arrayBuffer();
+    const data = new Uint8Array(arrayBuffer);
+
+    let unzipped: Record<string, Uint8Array>;
+    try {
+      unzipped = unzipSync(data);
+    } catch {
+      throw new Error(
+        "This appears to be an old-format .doc file (Word 97–2003 binary). Please open it in Microsoft Word and save as .docx, then upload again — or paste the text manually."
+      );
+    }
+
+    const decoder = new TextDecoder("utf-8");
+    const parts: string[] = [];
+
+    // Pull text from main document + common header/footer XML files
+    const xmlTargets = [
+      "word/document.xml",
+      "word/header1.xml",
+      "word/header2.xml",
+      "word/header3.xml",
+      "word/footer1.xml",
+      "word/footer2.xml",
+    ];
+
+    for (const target of xmlTargets) {
+      if (!unzipped[target]) continue;
+      const xmlString = decoder.decode(unzipped[target]);
+      const parser = new DOMParser();
+      const xmlDoc = parser.parseFromString(xmlString, "application/xml");
+      const NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+      const tNodes = xmlDoc.getElementsByTagNameNS(NS, "t");
+      const texts: string[] = [];
+      for (let i = 0; i < tNodes.length; i++) {
+        const content = tNodes[i].textContent;
+        if (content) texts.push(content);
+      }
+      if (texts.length) parts.push(texts.join(" "));
+    }
+
+    const extracted = parts.join("\n\n").trim();
+    if (!extracted) {
+      throw new Error("Could not extract text from this Word document. Please paste the text manually.");
+    }
+    return extracted;
+  };
+
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
     const ext = file.name.split(".").pop()?.toLowerCase();
-    const allowed = ["pdf", "docx", "txt"];
+    const allowed = ["pdf", "docx", "doc", "txt"];
     if (!ext || !allowed.includes(ext)) {
-      toast.error("Unsupported file type. Please upload a PDF, Word (.docx), or text file.");
+      toast.error("Unsupported file type. Please upload a PDF, Word (.doc / .docx), or text file.");
       return;
     }
 
@@ -94,7 +144,7 @@ export default function DocumentInput({ onAnalyze, isLoading }: DocumentInputPro
         for (let i = 1; i <= pdf.numPages; i++) {
           const page = await pdf.getPage(i);
           const content = await page.getTextContent();
-          const pageText = content.items.map((item: { str?: string }) => item.str ?? "").join(" ");
+          const pageText = content.items.map((item) => ("str" in item ? item.str : "")).join(" ");
           fullText += pageText + "\n";
         }
         if (!fullText.trim()) {
@@ -104,20 +154,15 @@ export default function DocumentInput({ onAnalyze, isLoading }: DocumentInputPro
         setText(fullText.trim());
         toast.success(`PDF loaded — ${pdf.numPages} page${pdf.numPages > 1 ? "s" : ""} extracted.`);
 
-      } else if (ext === "docx") {
-        const mammoth = await import("mammoth");
-        const arrayBuffer = await file.arrayBuffer();
-        const result = await mammoth.extractRawText({ arrayBuffer });
-        if (!result.value.trim()) {
-          toast.error("Could not extract text from this Word document.");
-          return;
-        }
-        setText(result.value.trim());
+      } else if (ext === "docx" || ext === "doc") {
+        const extracted = await extractWordText(file);
+        setText(extracted);
         toast.success("Word document loaded successfully.");
       }
     } catch (err) {
       console.error("File extraction error:", err);
-      toast.error("Failed to read the file. Please try again or paste the text manually.");
+      const message = err instanceof Error ? err.message : "Failed to read the file. Please try again or paste the text manually.";
+      toast.error(message);
     } finally {
       setIsExtracting(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -136,7 +181,7 @@ export default function DocumentInput({ onAnalyze, isLoading }: DocumentInputPro
       <input
         ref={fileInputRef}
         type="file"
-        accept=".pdf,.docx,.txt"
+        accept=".pdf,.docx,.doc,.txt"
         style={{ display: "none" }}
         onChange={handleFileUpload}
         id="file-upload-input"
@@ -269,7 +314,7 @@ export default function DocumentInput({ onAnalyze, isLoading }: DocumentInputPro
         >
           <Info size={13} style={{ color: "rgba(148, 163, 184, 0.5)" }} />
           <span style={{ fontSize: "0.75rem", color: "rgba(148, 163, 184, 0.5)" }}>
-            Supported: Rental agreements, sale deeds, employment contracts, NDAs, service agreements, legal notices, court orders · Uploads: PDF, DOCX, TXT
+            Supported: Rental agreements, sale deeds, employment contracts, NDAs, service agreements, legal notices, court orders · Uploads: PDF, DOC, DOCX, TXT
           </span>
         </div>
 
