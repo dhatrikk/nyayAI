@@ -77,69 +77,7 @@ export default function Sidebar() {
         zIndex: 40,
       }}
     >
-      {/* Logo */}
-      {/* <div
-        style={{
-          padding: "1.5rem 1.25rem 1rem",
-          borderBottom: "1px solid rgba(201, 168, 76, 0.1)",
-        }}
-      >
-        <Link
-          href="/"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "0.625rem",
-            textDecoration: "none",
-          }}
-        >
-          <div
-            style={{
-              width: "36px",
-              height: "36px",
-              borderRadius: "10px",
-              background:
-                "linear-gradient(135deg, #c9a84c 0%, #e8c76a 50%, #a87e32 100%)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              boxShadow: "0 4px 15px rgba(201, 168, 76, 0.4)",
-              flexShrink: 0,
-            }}
-          >
-            <Scale size={20} color="#0a0f1e" strokeWidth={2.5} />
-          </div>
-          <div>
-            <span
-              style={{
-                fontFamily: "var(--font-playfair)",
-                fontSize: "1.25rem",
-                fontWeight: 700,
-                background:
-                  "linear-gradient(135deg, #e8c76a 0%, #c9a84c 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-                letterSpacing: "-0.01em",
-              }}
-            >
-              NyayAI
-            </span>
-            <div
-              style={{
-                fontSize: "0.625rem",
-                color: "rgba(148, 163, 184, 0.6)",
-                letterSpacing: "0.12em",
-                textTransform: "uppercase",
-                marginTop: "-2px",
-              }}
-            >
-              Legal Intelligence
-            </div>
-          </div>
-        </Link>
-      </div> */}
-
+      
       {/* Nav Label */}
       <div
         style={{
@@ -317,6 +255,7 @@ export default function Sidebar() {
 
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
+          className="flex md:hidden items-center"
           style={{
             background: "rgba(201, 168, 76, 0.1)",
             border: "1px solid rgba(201, 168, 76, 0.2)",
@@ -324,7 +263,6 @@ export default function Sidebar() {
             padding: "6px",
             cursor: "pointer",
             color: "#c9a84c",
-            display: "flex",
             alignItems: "center",
           }}
           aria-label="Toggle navigation menu"

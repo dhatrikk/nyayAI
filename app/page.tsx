@@ -69,44 +69,12 @@ export default function HomePage() {
         position: "relative",
         overflow: "hidden",
       }}
-    >
-      {/* Background decoration */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          top: "-200px",
-          right: "-200px",
-          width: "600px",
-          height: "600px",
-          borderRadius: "50%",
-          background:
-            "radial-gradient(circle, rgba(201, 168, 76, 0.06) 0%, transparent 70%)",
-          pointerEvents: "none",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          bottom: "-100px",
-          left: "-100px",
-          width: "400px",
-          height: "400px",
-          borderRadius: "50%",
-          background:
-            "radial-gradient(circle, rgba(14, 30, 70, 0.8) 0%, transparent 70%)",
-          pointerEvents: "none",
-        }}
-      />
+    >      
 
       {/* Hero Section */}
       <section
-        style={{
-          padding: "4rem 2rem 3rem",
-          position: "relative",
-        }}
-      >
+  className="relative px-4 py-10 sm:px-6 md:px-8 md:pt-20 sm:pt-8 md:pb-12"
+>
         {/* Eyebrow label */}
         <div
           style={{
