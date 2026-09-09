@@ -48,12 +48,14 @@ export async function callGroq(
         Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: "llama-3.3-70b-versatile",
-        messages,
-        temperature: options?.temperature ?? 0.7,
-        max_tokens: options?.max_tokens ?? 4096,
-        ...(options?.json ? { response_format: { type: "json_object" } } : {}),
-      }),
+  model: "openai/gpt-oss-20b",
+  messages,
+  temperature: options?.temperature ?? 0.7,
+  max_tokens: options?.max_tokens ?? 4096,
+  ...(options?.json
+    ? { response_format: { type: "json_object" } }
+    : {}),
+}),
     }
   );
 
