@@ -29,10 +29,10 @@ Paste any Indian legal document and get an instant plain-language breakdown.
 
 ## Tech Stack
 
-- **Framework**: Next.js 15 (App Router)
+- **Framework**: Next.js 16 (App Router)
 - **Language**: TypeScript
 - **AI**: Groq API
-- **Styling**: Custom CSS (dark gold theme)
+- **Styling**: Tailwind CSS v4 + tw-animate-css (dark gold theme)
 - **Fonts**: Inter + Playfair Display (Google Fonts)
 - **Export**: jsPDF (PDF), docx (Word)
 - **Notifications**: Sonner
@@ -50,13 +50,6 @@ npm install
 Create a `.env.local` file in the root:
 ```env
 GROQ_API_KEY=your_groq_api_key_here
-
-# Optional — for analytics & feedback persistence
-SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
-
-# Optional — for admin CSV export
-ADMIN_EXPORT_TOKEN=your_long_random_secret
 ```
 
 Get your Groq API key at [console.groq.com](https://console.groq.com/)
