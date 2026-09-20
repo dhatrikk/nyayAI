@@ -51,16 +51,18 @@ const navItems: NavItem[] = [
   },
 ];
 
-export default function Sidebar() {
-  const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = useState(false);
+interface SidebarContentProps {
+  pathname: string;
+  onClose?: () => void;
+}
 
+function SidebarContent({ pathname, onClose }: SidebarContentProps) {
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname.startsWith(href);
   };
 
-  const SidebarContent = () => (
+  return (
     <aside
       style={{
         width: "var(--sidebar-width, 260px)",
@@ -116,7 +118,7 @@ export default function Sidebar() {
               {item.enabled ? (
                 <Link
                   href={item.href}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={() => onClose?.()}
                   className={`sidebar-link ${active ? "active" : ""}`}
                   style={{
                     ...(active
@@ -183,6 +185,11 @@ export default function Sidebar() {
       </div>
     </aside>
   );
+}
+
+export default function Sidebar() {
+  const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <>
@@ -193,7 +200,7 @@ export default function Sidebar() {
           className="hidden md:block"
         />
         <div className="hidden md:block">
-          <SidebarContent />
+          <SidebarContent pathname={pathname} />
         </div>
       </div>
 
@@ -299,7 +306,7 @@ export default function Sidebar() {
               width: "260px",
             }}
           >
-            <SidebarContent />
+            <SidebarContent pathname={pathname} onClose={() => setMobileOpen(false)} />
           </div>
         </div>
       )}

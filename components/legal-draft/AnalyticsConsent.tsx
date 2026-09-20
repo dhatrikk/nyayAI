@@ -1,16 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { getAnalyticsConsent, setAnalyticsConsent } from "@/lib/analytics-client";
 
+const emptySubscribe = () => () => {};
+
 export default function AnalyticsConsent() {
-  const [visible, setVisible] = useState(false);
-  useEffect(() => setVisible(getAnalyticsConsent() === null), []);
+  const isMounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const [dismissed, setDismissed] = useState(false);
+
+  const visible = isMounted && !dismissed && getAnalyticsConsent() === null;
   if (!visible) return null;
 
   const choose = (value: "accepted" | "declined") => {
     setAnalyticsConsent(value);
-    setVisible(false);
+    setDismissed(true);
   };
 
   return (
